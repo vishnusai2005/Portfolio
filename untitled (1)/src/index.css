@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Architectural overhead studio illumination + radial-masked grid for Hero */
+.hero-atmosphere {
+  position: relative;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 50% -10%, rgba(6, 182, 212, 0.11), rgba(99, 102, 241, 0.05) 42%, transparent 72%);
+}
+
+.dark .hero-atmosphere {
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% -12%, rgba(34, 211, 238, 0.14), rgba(99, 102, 241, 0.07) 42%, transparent 74%);
+}
+
+.engineering-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 85% 78% at 50% 22%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 22%, #000 35%, transparent 100%);
+}
+
+.dark .engineering-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* Subtle metallic ink-to-cyan headline highlight */
+.headline-accent {
+  background-image: linear-gradient(105deg, #09090b 0%, #0e7490 58%, #4338ca 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .headline-accent {
+  background-image: linear-gradient(105deg, #fafafa 0%, #a5f3fc 52%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Machined obsidian / ceramic surface elevation with 1px specular top rim */
+.surface-card {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 250, 252, 0.96) 100%);
+  box-shadow:
+    0 1px 2px rgba(9, 9, 11, 0.04),
+    0 8px 24px -16px rgba(9, 9, 11, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.dark .surface-card {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.006) 46%, rgba(17, 17, 20, 0) 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 16px 36px -24px rgba(0, 0, 0, 0.85);
+}
+
+.surface-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 2px rgba(9, 9, 11, 0.05),
+    0 16px 32px -18px rgba(6, 182, 212, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.dark .surface-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 rgba(34, 211, 238, 0.22) inset,
+    0 20px 44px -22px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(34, 211, 238, 0.12);
+}
+
+/* Linear-style centered luminous 1px hairline section divider */
+.section-hairline {
+  position: relative;
+}
+
+.section-hairline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 85%);
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(6, 182, 212, 0.28) 50%,
+    transparent 100%
+  );
+}
+
+.dark .section-hairline::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.34) 50%,
+    transparent 100%
+  );
+}
+
+/* Spotlight bento hover glow driven by CSS custom properties */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(6, 182, 212, 0.09),
+    transparent 65%
+  );
+}
+
+.dark .spotlight-card::before {
+  background: radial-gradient(
+    480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(34, 211, 238, 0.12),
+    rgba(99, 102, 241, 0.04) 38%,
+    transparent 68%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Primary CTA subtle specular depth */
+.cta-primary {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.28) inset,
+    0 8px 20px -8px rgba(6, 182, 212, 0.45);
+}
+
+.dark .cta-primary {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 10px 26px -10px rgba(34, 211, 238, 0.55);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .surface-card-interactive:hover {
+    transform: none;
+  }
+
+  .animate-ping,
+  .animate-pulse,
+  .animate-fade-up,
+  .animate-slide-in-right {
+    animation: none;
+  }
+}
